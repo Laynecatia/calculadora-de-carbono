@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoCarbon • Calculadora de Carbono</title>
+
+  <!-- Fontes / ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (ícones) -->
+  <script src="https://kit.fontawesome.com/58b0d6f6a7.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand"><span class="leaf">🌿</span> EcoCarbon</h1>
+      <nav class="nav">
+        <a href="#" id="btnHome">Início</a>
+        <a href="#history" id="btnHistory">Histórico</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- Intro / cards -->
+    <section class="cards-grid" id="categoryCards" aria-label="Categorias de cálculo">
+      <!-- Category cards -->
+      <article class="card category-card" data-cat="transporte">
+        <div class="card-icon">🚗</div>
+        <h3>Transporte</h3>
+        <p>Calcule emissões de carros, motos e ônibus com base em quilometragem.</p>
+        <button class="btn-primary open-category" data-target="transporte">Calcular</button>
+      </article>
+
+      <article class="card category-card locked" data-cat="energia">
+        <div class="card-icon">⚡</div>
+        <h3>Energia</h3>
+        <p>Em breve — calcule emissões de consumo elétrico doméstico.</p>
+        <button class="btn-ghost" disabled>Em breve</button>
+      </article>
+
+      <article class="card category-card locked" data-cat="alimentacao">
+        <div class="card-icon">🥗</div>
+        <h3>Alimentação</h3>
+        <p>Em breve — estime impacto de dietas e consumo de carne.</p>
+        <button class="btn-ghost" disabled>Em breve</button>
+      </article>
+
+      <article class="card category-card locked" data-cat="viagem">
+        <div class="card-icon">✈️</div>
+        <h3>Viagem</h3>
+        <p>Em breve — cálculos para voos e viagens longas.</p>
+        <button class="btn-ghost" disabled>Em breve</button>
+      </article>
+    </section>
+
+    <!-- Transport form (hidden until card open) -->
+    <section class="panel" id="panelTransport" aria-hidden="true">
+      <div class="panel-inner">
+        <button class="back-btn" id="backToCategories"><i class="fa fa-arrow-left"></i> Voltar</button>
+
+        <div class="calc-card">
+          <header class="calc-header">
+            <h2>Transporte — Calcule suas emissões</h2>
+            <p class="muted">Escolha o veículo, informe a quilometragem e frequência.</p>
+          </header>
+
+          <form id="transportForm" class="calc-form" autocomplete="off">
+            <div class="form-row">
+              <label for="vehicle">Tipo de veículo</label>
+              <select id="vehicle" required>
+                <option value="car_gas">Carro (gasolina) — 0.21 kg CO₂/km</option>
+                <option value="car_diesel">Carro (diesel) — 0.27 kg CO₂/km</option>
+                <option value="motorbike">Moto — 0.12 kg CO₂/km</option>
+                <option value="bus">Ônibus (urbano) — 0.05 kg CO₂/km por passageiro</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="km">Quilômetros por viagem (ida)</label>
+              <input id="km" type="number" min="0" step="0.1" placeholder="Ex: 10" required />
+            </div>
+
+            <div class="form-row">
+              <label for="tripsPerWeek">Viagens por semana</label>
+              <input id="tripsPerWeek" type="number" min="0" step="1" value="10" required />
+            </div>
+
+            <div class="form-row">
+              <label for="passengers">Número de passageiros (no veículo)</label>
+              <input id="passengers" type="number" min="1" step="1" value="1" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Calcular</button>
+              <button type="button" id="saveResultBtn" class="btn-ghost" disabled>Salvar no histórico</button>
+            </div>
+          </form>
+
+          <div id="resultCard" class="result-card" aria-live="polite" hidden>
+            <div class="result-top">
+              <h3>Resultado anual estimado</h3>
+              <strong id="resultKg">0 kg CO₂</strong>
+            </div>
+
+            <div class="result-body">
+              <p id="resultBreakdown" class="muted"></p>
+              <p id="resultTrees" class="muted"></p>
+            </div>
+
+            <div class="result-actions">
+              <button id="recalc" class="btn-ghost">Recalcular</button>
+              <button id="shareBtn" class="btn-primary">Copiar resultado</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Histórico -->
+    <section id="history" class="history-section">
+      <h2>Histórico</h2>
+      <div id="historyList" class="history-list">
+        <!-- entries will be added here -->
+      </div>
+      <div class="history-actions">
+        <button id="clearHistory" class="btn-ghost">Limpar histórico</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>EcoCarbon • Protótipo • Feito por você 🌱</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
